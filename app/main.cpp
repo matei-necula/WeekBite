@@ -37,8 +37,8 @@ void skipBadInput() {
     }
 }
 
-std::string exportQuestion() {
-    std::cout << "Export to a file? (y/n): ";
+std::string exportQuestion(const std::string& what) {
+    std::cout << "Export " << what << " to a file? (y/n): ";
     char choice = 'n';
     std::cin >> choice;
     if (choice != 'y') {
@@ -71,7 +71,7 @@ double readNonNegative(const std::string& prompt) {
 
 std::vector<std::unique_ptr<PlanConstraint>> constraintsQuestion() {
     std::vector<std::unique_ptr<PlanConstraint>> constraints;
-    std::cout << "Keep meals balanced (no meal more than 3x another)? (y/n): ";
+    std::cout << "Keep meals balanced (no meal more than 3x the calories of another on the same day)? (y/n): ";
     char choice = 'n';
     std::cin >> choice;
     if (choice == 'y') {
@@ -182,7 +182,7 @@ void shoppingListQuestion(const MealPlan& plan) {
     printSeparator();
     std::cout << list;
     printSeparator();
-    const std::string fileName = exportQuestion();
+    const std::string fileName = exportQuestion("the shopping list");
     if (!fileName.empty()) {
         try{
             list.exportList(fileName);
@@ -325,12 +325,12 @@ void planWeek(const Recipes& catalog) {
             std::cout << scaledPlan;
             printSeparator();
             shoppingListQuestion(scaledPlan);
-            const std::string fileName = exportQuestion();
+            const std::string fileName = exportQuestion("the meal plan and scaled plan");
             if (!fileName.empty()) {
                 newPlan->exportPlanAndScaled(fileName, scaledPlan);
             }
         } else {
-            const std::string fileName = exportQuestion();
+            const std::string fileName = exportQuestion("the meal plan");
             if (!fileName.empty()) {
                 newPlan->exportPlan(fileName);
             }
@@ -473,12 +473,12 @@ void searchMeal(const Recipes& catalog) {
             printSeparator();
             std::cout << savedScaledRecipe;
             printSeparator();
-            const std::string fileName = exportQuestion();
+            const std::string fileName = exportQuestion("the recipe and scaled recipe");
             if (!fileName.empty()) {
                 results[pick - 1].exportRecipeAndScaled(fileName, savedScaledRecipe);
             }
         } else {
-            const std::string fileName = exportQuestion();
+            const std::string fileName = exportQuestion("the recipe");
             if (!fileName.empty()) {
                 results[pick - 1].exportRecipe(fileName);
             }
